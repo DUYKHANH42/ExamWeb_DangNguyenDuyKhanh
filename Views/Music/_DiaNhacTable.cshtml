@@ -1,0 +1,40 @@
+﻿<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Tựa CD</th>
+            <th>Thể Loại</th>
+            <th>Giá bán</th>
+            <th>Số Lượng</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TuaCD</td>
+                <td>@(item.TrongNuoc ? "Việt Nam" : "Nước Ngoài")</td>
+                <td>@item.GiaBan</td>
+                <td>@item.SoLuong</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Sửa</a>
+                    <a asp-action="Delete" onclick="return confirm('Xác nhận xóa Tựa CD')" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["SoCD"] != null && TempData["LoaiCD"] != null)
+    {
+<div class="alert alert-info">
+        Thống Kê : Có Tất Cả <b> @TempData["LoaiCD"]</b> - <b>@TempData["SoCD"]</b> đĩa nhạc trong cửa hàng
+</div>
+    }

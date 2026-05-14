@@ -1,0 +1,74 @@
+﻿@model DiaNhac
+
+@{
+    ViewData["Title"] = "Thêm mới";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h1 class="mb-4">Thêm mới</h1>
+        <hr />
+        <form asp-action="Create" method="post">
+            @* <div asp-validation-summary="All" class="text-danger"></div> *@
+            <div class="mb-3">
+                <label asp-for="TuaCD" class="form-label">Tựa đề</label>
+                <input asp-for="TuaCD" class="form-control" />
+                <span asp-validation-for="TuaCD" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NgheSi" class="form-label">Nghệ sĩ</label>
+                <input asp-for="NgheSi" class="form-control" />
+                <span asp-validation-for="NgheSi" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label d-block">Thể loại</label>
+
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input"
+                           type="radio"
+                           asp-for="TrongNuoc"
+                           value="true" checked />
+
+                    <label class="form-check-label">Trong nước</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input"
+                           type="radio"
+                           asp-for="TrongNuoc"
+                           value="false" />
+
+                    <label class="form-check-label">Ngoài nước</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SoLuong" class="form-label">Số lượng</label>
+                <input asp-for="SoLuong" class="form-control" />
+                <span asp-validation-for="SoLuong" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="GiaBan" class="form-label">Giá bán</label>
+                <input asp-for="GiaBan" class="form-control" />
+                <span asp-validation-for="GiaBan" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Về Trang Chủ
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
